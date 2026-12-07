@@ -354,7 +354,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
     { id: "strategy", img: "strategy", word: "Strategy", section: "Strategy", when: investing,
       title: "Let's talk <em>strategy</em>.", lead: "This tells us what a good deal looks like to you.",
       fields: [
-        { t: "chips", id: "investSide", label: "Are you buying or selling?", options: ["Buying", "Selling", "Both"] },
+        { t: "chips", id: "investSide", req: true, label: "Are you buying or selling?", options: ["Buying", "Selling", "Both"] },
         { t: "chips", id: "investStrategy", multi: true, req: true, label: "Strategy", hint: "Choose all that apply.", options: ["Long-term rental", "Short-term rental", "Renovate and resell", "Small multifamily", "New construction or development", "Land", "Still deciding"] },
         { t: "chips", id: "investExperience", label: "Experience", options: ["This is my first", "I own 1 to 3", "I own 4 or more"] }] },
 
@@ -521,7 +521,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
       <div class="intro gutter">
         <div>
           <p class="lead">A few minutes here means our first conversation starts with your goals, not a questionnaire. Your answers shape how we search, price and plan around you.</p>
-          <div class="namebox q"><label class="q-label" for="firstName">First, what should we call you?</label>
+          <div class="namebox q"><label class="q-label${ENFORCE_REQUIRED ? " is-req" : ""}" for="firstName">First, what should we call you?</label>
             <input class="field" id="firstName" placeholder="Your first name" autocomplete="given-name" value="${esc(state.firstName)}"></div>
           <div class="facts"><span>About 4 minutes</span><span>Saves as you go</span><span>Seen only by our team</span></div>
         </div>
@@ -637,7 +637,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
     return true;
   }
   function go(dir) {
-    if (cur === -1) { if (dir > 0) { cur = 0; render(true); } return; }
+    if (cur === -1) { if (dir > 0) { if (ENFORCE_REQUIRED && !String(state.firstName || "").trim()) { flagMissing({ f: { id: "firstName", t: "text" }, msg: "Please tell us your first name." }); return; } cur = 0; render(true); } return; }
     const sc = visible()[cur];
     if (dir > 0) {
       const miss = missingRequired(sc);
