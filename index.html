@@ -70,6 +70,12 @@ h2 em { text-transform: none; font-style: italic; letter-spacing: 0; }
 /* Questions */
 .q { display: grid; gap: 14px; min-width: 0; }
 .q-label { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; display: flex; justify-content: space-between; gap: 12px; }
+.q-label.is-req { justify-content: flex-start; gap: 0; }
+.q-label.is-req::after { content: "*"; color: #9A6B4F; margin-left: 4px; letter-spacing: 0; }
+.q.need .field { border-bottom-color: #9A3B2E; }
+.q.need .chip, .q.need .card, .q.need .mapwrap { border-color: #C9A49A; }
+.q-need { color: #9A3B2E; font-size: 13px; margin-top: -4px; }
+.req-note { color: var(--ink-2); font-size: 12px; margin-top: 18px; }
 .q-label span { letter-spacing: .02em; text-transform: none; font-weight: 400; color: var(--ink-2); font-size: 13px; }
 .q-help { color: var(--ink-2); font-size: 15px; margin-top: -6px; font-weight: 300; }
 .row2 { display: grid; gap: 36px; }
@@ -244,7 +250,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 (() => {
   const KEY = "rezerve-intake-v3";
   /* Review mode: nothing is required. Set to true once the questions are approved. */
-  const ENFORCE_REQUIRED = false;
+  const ENFORCE_REQUIRED = true;
   /* Live delivery: paste the Apps Script web app URL here. Empty = preview mode (nothing is sent). */
   const ENDPOINT = "";
 
@@ -349,13 +355,13 @@ dd { margin: 0; overflow-wrap: anywhere; }
       title: "Let's talk <em>strategy</em>.", lead: "This tells us what a good deal looks like to you.",
       fields: [
         { t: "chips", id: "investSide", label: "Are you buying or selling?", options: ["Buying", "Selling", "Both"] },
-        { t: "chips", id: "investStrategy", multi: true, label: "Strategy", hint: "Choose all that apply.", options: ["Long-term rental", "Short-term rental", "Renovate and resell", "Small multifamily", "New construction or development", "Land", "Still deciding"] },
+        { t: "chips", id: "investStrategy", multi: true, req: true, label: "Strategy", hint: "Choose all that apply.", options: ["Long-term rental", "Short-term rental", "Renovate and resell", "Small multifamily", "New construction or development", "Land", "Still deciding"] },
         { t: "chips", id: "investExperience", label: "Experience", options: ["This is my first", "I own 1 to 3", "I own 4 or more"] }] },
 
     { id: "home", img: "home", word: "Your home", section: s => investing(s) ? "The property" : "Your home", when: s => selling(s) || investSelling(s),
       title: s => investing(s) ? "The property you're <em>selling</em>." : "The home you're <em>selling</em>.", lead: "Just the basics. We'll pull the records and recent sales before we meet.",
       fields: [
-        { t: "text", id: "sellAddress", label: "Property address", ph: "Street, city, ZIP", ac: "street-address" },
+        { t: "text", id: "sellAddress", req: true, label: "Property address", ph: "Street, city, ZIP", ac: "street-address" },
         { t: "chips", id: "sellType", label: "Type of home", options: ["Single-family", "Townhome", "Condo", "Multifamily", "Land"] },
         { t: "chips", id: "sellOccupancy", label: "Who lives there now?", options: s => investing(s) ? ["Tenants", "It's vacant", "Short-term guests"] : ["We do", "Tenants", "It's vacant"] },
         { t: "chips", id: "sellUpdates", multi: true, label: "Updates since you bought it", hint: "Choose any that apply.", options: ["Kitchen", "Bathrooms", "Roof", "HVAC", "Windows", "Flooring", "Fresh paint", "Landscaping", "Nothing major"] },
@@ -370,13 +376,13 @@ dd { margin: 0; overflow-wrap: anywhere; }
           ["Convenience", "Minimal disruption", "Fewer showings, less upheaval at home"],
           ["Balance", "A balance of all three", "Help me find the right trade-off"]] },
         { t: "chips", id: "sellValue", label: "What do you think it's worth?", hint: "Your gut number is fine. We'll bring the data.", options: ["Under $500K", "$500K to $750K", "$750K to $1M", "$1M to $1.5M", "$1.5M to $2.5M", "$2.5M+", "I'd like your opinion"] },
-        { t: "chips", id: "sellTimeline", when: s => !buying(s), label: "When would you like to be sold?", options: ["As soon as possible", "1 to 3 months", "3 to 6 months", "6 months or more", "Just exploring"] }] },
+        { t: "chips", id: "sellTimeline", req: true, when: s => !buying(s), label: "When would you like to be sold?", options: ["As soon as possible", "1 to 3 months", "3 to 6 months", "6 months or more", "Just exploring"] }] },
 
     { id: "timing", img: "timing", word: "Timing", section: "Timing", when: buying,
       title: s => s.path === "both" ? "How should we <em>sequence</em> the move?" : "When would you like to be <em>home</em>?",
       lead: s => s.path === "both" ? "Selling and buying at once is all about timing. This is where we start planning it." : "A rough window is all we need.",
       fields: [
-        { t: "chips", id: "moveWhen", label: "Ideal move-in", options: ["Within 30 days", "1 to 3 months", "3 to 6 months", "6 to 12 months", "Just exploring"] },
+        { t: "chips", id: "moveWhen", req: true, label: "Ideal move-in", options: ["Within 30 days", "1 to 3 months", "3 to 6 months", "6 to 12 months", "Just exploring"] },
         { t: "cards", id: "sequence", when: s => s.path === "both", label: "Which comes first?", options: [
           ["Sell first", "Sell first", "Use the proceeds for the next purchase"],
           ["Buy first", "Buy first", "Secure the next home, then sell"],
@@ -393,13 +399,13 @@ dd { margin: 0; overflow-wrap: anywhere; }
         { t: "chips", id: "investFinancing", label: "How are you financing?", options: ["Cash", "Conventional loan", "DSCR or investor loan", "Hard money", "Not sure yet"] },
         { t: "chips", id: "is1031", label: "Is this part of a 1031 exchange?", options: ["Yes", "No", "Maybe"] },
         { t: "text", id: "exchangeDate", when: s => s.is1031 === "Yes", label: "When did (or will) the sale close?", ph: "Month, day, year", hint: "You have 45 days from that closing to identify replacement property." },
-        { t: "chips", id: "investWhen", label: "When do you want to buy?", options: ["When the right deal appears", "Within 3 months", "3 to 6 months", "6 months or more"] }] },
+        { t: "chips", id: "investWhen", req: true, label: "When do you want to buy?", options: ["When the right deal appears", "Within 3 months", "3 to 6 months", "6 months or more"] }] },
 
     { id: "location", img: "location", word: "Location", section: "Location", when: s => buying(s) || investBuying(s),
       title: s => investing(s) ? "Where do you want to <em>invest</em>?" : "Where do you see <em>yourself</em>?",
       lead: "Tap the areas that interest you, then add any neighborhood, city or ZIP we didn't show.",
       fields: [
-        { t: "map", id: "areas" },
+        { t: "map", id: "areas", req: s => !investing(s) },
         { t: "chips", id: "schoolsMatter", when: s => !investing(s), label: "Are schools part of the decision?", options: ["Yes", "Not right now", "No"] },
         { t: "chips", id: "districts", multi: true, when: s => !investing(s) && s.schoolsMatter === "Yes", label: "School districts", options: DISTRICTS },
         { t: "text", id: "commute", when: s => !investing(s), label: "Where will you commute to most?", ph: "Office, school or airport", hint: "It helps us weigh traffic, which matters a lot here." }] },
@@ -407,7 +413,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
     { id: "nexthome", img: "nexthome", word: "The home", section: "The home", when: buying,
       title: "Describe the <em>next home</em>.", lead: "Must-haves only. We'll find the rest together.",
       fields: [
-        { t: "range", id: "budget", label: "Purchase price range" },
+        { t: "range", id: "budget", req: true, label: "Purchase price range" },
         { t: "chips", id: "financing", label: "Financing", options: ["Pre-approved", "Talking to a lender", "Haven't started", "Paying cash"] },
         { t: "chips", id: "lenderIntro", when: s => s.financing === "Haven't started" || s.financing === "Talking to a lender", label: "Would an intro to a lender we trust help?", options: ["Yes, please", "No thanks"] },
         { t: "chips", id: "homeType", multi: true, label: "Type of home", options: ["Single-family", "Townhome", "Condo", "New construction", "Land to build on"] },
@@ -423,7 +429,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
         { t: "row", fields: [
           { t: "tel", id: "phone", label: "Mobile", ph: "(404) 555-0123", ac: "tel", req: true },
           { t: "email", id: "email", label: "Email", ph: "you@example.com", ac: "email", req: true }] },
-        { t: "chips", id: "contactBy", label: "Best way to reach you", options: ["Text", "Call", "Email"] },
+        { t: "chips", id: "contactBy", req: true, label: "Best way to reach you", options: ["Text", "Call", "Email"] },
         { t: "chips", id: "contactTime", label: "Best time", options: ["Morning", "Midday", "Evening", "Anytime"] },
         { t: "chips", id: "partner", label: "Is anyone deciding with you?", options: ["Just me", "My spouse or partner", "Someone else"] },
         { t: "group", when: s => s.partner && s.partner !== "Just me", fields: [
@@ -454,7 +460,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
   function labelRow(f) {
     const L = val(f.label, state); if (!L) return "";
     const count = f.max ? `<span>${(state[f.id] || []).length} of ${f.max}</span>` : "";
-    return `<div class="q-label" id="lbl-${f.id}">${esc(L)}${count}</div>${f.hint ? `<div class="q-help">${esc(f.hint)}</div>` : ""}`;
+    return `<div class="q-label${isReq(f) ? " is-req" : ""}" id="lbl-${f.id}">${esc(L)}${count}</div>${f.hint ? `<div class="q-help">${esc(f.hint)}</div>` : ""}`;
   }
   const chipBtn = (id, v, on, multi, dis) => `<button type="button" class="chip" data-id="${id}" data-v="${esc(v)}" data-multi="${multi ? 1 : 0}" aria-pressed="${on}"${dis ? " disabled" : ""}>${esc(v)}</button>`;
 
@@ -465,7 +471,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
     const v = state[f.id];
     switch (f.t) {
       case "text": case "tel": case "email":
-        return `<div class="q"><label class="q-label" for="${f.id}">${esc(val(f.label, state))}</label>${f.hint ? `<div class="q-help">${esc(f.hint)}</div>` : ""}
+        return `<div class="q"><label class="q-label${isReq(f) ? " is-req" : ""}" for="${f.id}">${esc(val(f.label, state))}</label>${f.hint ? `<div class="q-help">${esc(f.hint)}</div>` : ""}
           <input class="field" id="${f.id}" type="${f.t}" value="${esc(v)}" placeholder="${esc(f.ph || "")}" autocomplete="${f.ac || "off"}"${f.inputmode ? ` inputmode="${f.inputmode}"` : ""}${f.maxlength ? ` maxlength="${f.maxlength}"` : ""}></div>`;
       case "area":
         return `<div class="q"><label class="q-label" for="${f.id}">${esc(val(f.label, state))}</label><textarea class="field" id="${f.id}" placeholder="${esc(f.ph || "")}">${esc(v)}</textarea></div>`;
@@ -487,7 +493,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
       }
       case "map": {
         const extra = state.areasOther || [];
-        return `<div class="q"><div class="q-label">Areas</div>${mapSVG()}
+        return `<div class="q"><div class="q-label${isReq(f) ? " is-req" : ""}">Areas</div>${mapSVG()}
           <div class="q-label" style="margin-top:14px">Or add your own <span>Neighborhood, city or ZIP</span></div>
           <div class="adder"><input class="field" id="areaAdd" placeholder="e.g. Virginia-Highland or 30305" autocomplete="off"><button type="button" class="btn-sm" id="areaAddBtn">Add</button></div>
           ${extra.length ? `<div class="chips">${extra.map(x => `<button type="button" class="chip x" data-remove="${esc(x)}" aria-label="Remove ${esc(x)}">${esc(x)} <span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}
@@ -504,7 +510,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
       <div class="content gutter"><div class="ghost" aria-hidden="true">${ghost}</div><div class="content-inner">
         <div class="kicker caps">${idx === "review" ? "Review" : "Chapter " + ROMAN[idx]}</div>
         <h2>${val(sc.title, state)}</h2><p class="lead">${esc(val(sc.lead, state))}</p>
-        <div class="answers">${body}</div></div></div></section>`;
+        <div class="answers">${body}</div>${sc.fields && flat(sc.fields).some(isReq) ? `<p class="req-note">* Required</p>` : ""}</div></div></section>`;
   }
 
   function welcome() {
@@ -595,9 +601,31 @@ dd { margin: 0; overflow-wrap: anywhere; }
     if (key) { const el = [...app.querySelectorAll("[data-id]")].find(b => b.dataset.id === key[0] && b.dataset.v === key[1] && b.tagName === key[2]); if (el) el.focus({ preventScroll: true }); }
   }
 
+  function isReq(f) { return ENFORCE_REQUIRED && (typeof f.req === "function" ? f.req(state) : !!f.req); }
+  function problem(f) {
+    if (f.t === "range") return state.budgetLo == null || state.budgetHi == null ? "Slide to set a range, even a rough one." : null;
+    if (f.t === "map") return (state.areas || []).length || (state.areasOther || []).length ? null : "Tap at least one area, add your own, or choose Open to suggestions.";
+    const v = state[f.id], empty = v == null || String(v).trim() === "" || (Array.isArray(v) && !v.length);
+    if (empty) return f.t === "chips" || f.t === "cards" || f.t === "tiles" ? "Choose one to continue." : "Please fill this in.";
+    if (f.t === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim())) return "That email doesn't look complete.";
+    if (f.t === "tel" && String(v).replace(/\D/g, "").length < 10) return "Please include the full number with area code.";
+    return null;
+  }
   function missingRequired(sc) {
     if (!ENFORCE_REQUIRED || !sc.fields) return null;
-    return flat(sc.fields).find(f => f.req && (state[f.id] == null || state[f.id] === "" || (Array.isArray(state[f.id]) && !state[f.id].length))) || null;
+    for (const f of flat(sc.fields)) { if (!isReq(f)) continue; const msg = problem(f); if (msg) return { f, msg }; }
+    return null;
+  }
+  function flagMissing(miss) {
+    const id = miss.f.id;
+    const el = miss.f.t === "range" ? document.getElementById("budgetLo") : (document.getElementById(id) || app.querySelector(`[data-id="${id}"]`));
+    if (!el) return;
+    app.querySelectorAll(".q.need").forEach(q => { q.classList.remove("need"); const m = q.querySelector(".q-need"); if (m) m.remove(); });
+    const q = el.closest(".q") || el.parentElement;
+    q.classList.add("need");
+    const m = document.createElement("div"); m.className = "q-need"; m.setAttribute("role", "alert"); m.textContent = miss.msg; q.appendChild(m);
+    q.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (el.focus) el.focus({ preventScroll: true });
   }
   async function submit() {
     if (!ENDPOINT) return true;
@@ -613,7 +641,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
     const sc = visible()[cur];
     if (dir > 0) {
       const miss = missingRequired(sc);
-      if (miss) { const el = document.getElementById(miss.id) || app.querySelector(`[data-id="${miss.id}"]`); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus({ preventScroll: true }); } return; }
+      if (miss) { flagMissing(miss); return; }
       if (sc.id === "review") { submit().then(ok => { if (ok) { cur = "done"; render(true); } }); return; }
       if (returnToReview) { returnToReview = false; cur = visible().findIndex(s => s.id === "review"); return render(true); }
       cur = Math.min(cur + 1, visible().length - 1);
@@ -624,6 +652,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
     render(true);
   }
   nextBtn.addEventListener("click", () => go(1));
+  app.addEventListener("input", e => { const q = e.target.closest && e.target.closest(".q.need"); if (q) { q.classList.remove("need"); const m = q.querySelector(".q-need"); if (m) m.remove(); } });
   backBtn.addEventListener("click", () => go(-1));
 
   function toggle(el) {
