@@ -1,0 +1,709 @@
+<title>THE REZERVE Client Intake</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: editorial spreads like THE REZERVE print collateral. Each chapter pairs a full-height interior photograph (left on desktop, a band on top on phones) with a calm white answer column. */
+:root {
+  --brown: #1B0C07;       /* REZERVE Brown */
+  --pearl: #FEF7F2;       /* Sanctuary Pearl */
+  --white: #FFFFFF;
+  --sand: #E1D8CC;        /* Estate Sand */
+  --blue: #879CA5;        /* Heritage Blue */
+  --ink-2: #5A4A42;       /* secondary text on white, 8:1 */
+  --line: #E6DED4;
+  --line-2: #CBBFB1;
+  --display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;  /* stand-in for Agatho */
+  --body: "Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;                 /* stand-in for Balgin */
+  --script: "Allura", "Snell Roundhand", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--white); color: var(--brown); font-family: var(--body); font-weight: 400; font-size: 17px; line-height: 1.55; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--white); }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+::selection { background: var(--sand); }
+.gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.caps { font-family: var(--body); font-size: 11px; letter-spacing: .32em; text-transform: uppercase; font-weight: 500; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.top .mark { width: 150px; display: block; }
+.where { color: var(--ink-2); white-space: nowrap; display: flex; gap: 12px; align-items: center; }
+.where b { color: var(--brown); font-weight: 500; }
+.rail { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--brown); transition: width .7s cubic-bezier(.2,.7,.2,1); }
+
+/* Spread */
+.spread { display: grid; animation: enter .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes enter { from { opacity: .001; } to { opacity: 1; } }
+.photo { position: relative; height: 32vh; min-height: 210px; max-height: 340px; overflow: hidden; background: var(--sand); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: settle 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,12,7,.55), rgba(27,12,7,0) 55%); }
+.photo .tag { position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); bottom: 16px; z-index: 1; color: var(--white); display: flex; align-items: baseline; gap: 14px; }
+.photo .tag .script { font-family: var(--script); font-size: 44px; line-height: 1; }
+.photo .tag .caps { color: rgba(255,255,255,.85); }
+.content { min-width: 0; padding-block: 36px 150px; position: relative; }
+.content-inner { max-width: 600px; }
+.ghost { position: absolute; right: -10px; top: 10px; font-family: var(--display); font-size: 220px; line-height: .8; color: var(--pearl); pointer-events: none; user-select: none; z-index: -1; letter-spacing: -.02em; text-align: right; display: none; }
+.kicker { color: var(--ink-2); display: flex; align-items: center; gap: 14px; }
+.kicker::after { content: ""; width: 40px; height: 1px; background: var(--brown); }
+h2 { font-size: clamp(34px, 8vw, 50px); line-height: 1.05; margin-top: 16px; text-transform: uppercase; letter-spacing: .04em; font-weight: 400; }
+h2 em { text-transform: none; font-style: italic; letter-spacing: 0; }
+.lead { color: var(--ink-2); margin: 16px 0 0; font-weight: 300; font-size: 18px; max-width: 32em; }
+.answers { display: grid; gap: 40px; margin-top: 40px; }
+
+@media (min-width: 1000px) {
+  .spread { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+  .photo { position: sticky; top: 71px; height: calc(100vh - 71px); max-height: none; min-height: 0; align-self: start; }
+  .photo .tag { left: 40px; bottom: 36px; }
+  .photo .tag .script { font-size: 64px; }
+  .content { padding: 72px 64px 170px; }
+  .ghost { display: block; }
+}
+
+/* Questions */
+.q { display: grid; gap: 14px; min-width: 0; }
+.q-label { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; display: flex; justify-content: space-between; gap: 12px; }
+.q-label.is-req { justify-content: flex-start; gap: 0; }
+.q-label.is-req::after { content: "*"; color: #9A6B4F; margin-left: 4px; letter-spacing: 0; }
+.q.need .field { border-bottom-color: #9A3B2E; }
+.q.need .chip, .q.need .card, .q.need .mapwrap { border-color: #C9A49A; }
+.q-need { color: #9A3B2E; font-size: 13px; margin-top: -4px; }
+.req-note { color: var(--ink-2); font-size: 12px; margin-top: 18px; }
+.q-label span { letter-spacing: .02em; text-transform: none; font-weight: 400; color: var(--ink-2); font-size: 13px; }
+.q-help { color: var(--ink-2); font-size: 15px; margin-top: -6px; font-weight: 300; }
+.row2 { display: grid; gap: 36px; }
+@media (min-width: 620px) { .row2 { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.field { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; padding: 8px 0 12px; font-family: var(--display); font-size: 26px; outline: none; transition: border-color .2s; }
+.field::placeholder { color: #A69A8F; }
+.field:focus { border-bottom-color: var(--brown); }
+textarea.field { min-height: 88px; resize: vertical; font-size: 22px; line-height: 1.35; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--white); border: 1px solid var(--line-2); padding: 11px 18px; min-height: 46px; font-size: 15px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.chip:hover { border-color: var(--brown); }
+.chip[aria-pressed="true"] { background: var(--brown); border-color: var(--brown); color: var(--pearl); }
+.chip[disabled] { opacity: .35; cursor: not-allowed; }
+.chip.x { display: inline-flex; gap: 10px; align-items: center; background: var(--pearl); border-color: var(--sand); }
+
+.cards { display: grid; gap: 10px; }
+.card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; width: 100%; text-align: left; background: var(--white); border: 1px solid var(--line); padding: 18px 20px; cursor: pointer; transition: border-color .2s, background .2s; }
+.card:hover { border-color: var(--brown); }
+.card .rn { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--blue); width: 1.6em; }
+.card strong { display: block; font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.15; }
+.card small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 3px; font-weight: 300; }
+.dot { width: 20px; height: 20px; border: 1px solid var(--line-2); border-radius: 50%; display: grid; place-items: center; }
+.card[aria-pressed="true"] { border-color: var(--brown); background: var(--pearl); }
+.card[aria-pressed="true"] .dot { border-color: var(--brown); }
+.card[aria-pressed="true"] .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brown); }
+
+/* Path tiles with photography */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 0; padding: 0; cursor: pointer; background: var(--sand); text-align: left; color: var(--white); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,12,7,.82), rgba(27,12,7,.05) 60%); transition: background .3s; }
+.tile:hover img { transform: scale(1.04); }
+.tile span { position: absolute; left: 12px; right: 12px; bottom: 11px; z-index: 1; }
+.tile strong { display: block; font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.05; }
+.tile small { display: block; font-size: 12px; opacity: .85; margin-top: 4px; font-weight: 300; line-height: 1.35; }
+.tile .chk { position: absolute; top: 10px; right: 10px; z-index: 1; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,.8); display: grid; place-items: center; }
+.tile[aria-pressed="true"] { outline: 2px solid var(--brown); outline-offset: 3px; }
+.tile[aria-pressed="true"] .chk { background: var(--white); }
+.tile[aria-pressed="true"] .chk::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brown); }
+@media (min-width: 620px) { .tile strong { font-size: 23px; } }
+@media (max-width: 400px) { .tile small { display: none; } }
+
+/* Budget range */
+.range-out { font-family: var(--display); font-size: clamp(34px, 8vw, 46px); line-height: 1.05; }
+.range-out.empty { color: #A69A8F; font-size: 26px; }
+.range { position: relative; height: 40px; }
+.range .track { position: absolute; left: 0; right: 0; top: 19px; height: 1px; background: var(--line-2); }
+.range .fill { position: absolute; top: 18px; height: 3px; background: var(--brown); }
+.range input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; height: 40px; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 26px; height: 26px; border-radius: 50%; background: var(--white); border: 1px solid var(--brown); box-shadow: inset 0 0 0 7px var(--white), inset 0 0 0 20px var(--brown); cursor: grab; }
+.range input::-moz-range-thumb { pointer-events: auto; width: 24px; height: 24px; border-radius: 50%; background: var(--brown); border: 7px solid var(--white); box-shadow: 0 0 0 1px var(--brown); cursor: grab; }
+.range input::-webkit-slider-runnable-track, .range input::-moz-range-track { background: none; }
+.range-scale { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* Map */
+.mapwrap { border: 1px solid var(--line); background: var(--pearl); position: relative; overflow: hidden; }
+.mapscroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.mapscroll::-webkit-scrollbar { display: none; }
+.swipe { display: none; }
+@media (max-width: 640px) { .map { min-width: 560px; } .swipe { display: inline; } }
+.map { display: block; width: 100%; height: auto; }
+.map .pin { cursor: pointer; }
+.map .pin .hit { fill: transparent; }
+.map .pin .ring { fill: var(--white); stroke: var(--brown); stroke-width: 1.4; transition: r .2s; }
+.map .pin .halo { fill: var(--brown); opacity: 0; transition: opacity .25s; }
+.map .pin.on .halo { opacity: .1; }
+.map .pin.on text { font-weight: 600; }
+.map .pin .core { fill: var(--brown); opacity: 0; transition: opacity .2s; }
+.map .pin text { font-family: var(--body); font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; fill: var(--brown); font-weight: 500; paint-order: stroke; stroke: var(--pearl); stroke-width: 5px; stroke-linejoin: round; }
+.map .pin.on .ring { fill: var(--brown); }
+.map .pin.on .core { opacity: 1; fill: var(--pearl); }
+.map .pin:hover .ring { stroke-width: 2.4; }
+.map .pin:focus-visible .ring { stroke: var(--blue); stroke-width: 4; }
+.map .pin:focus { outline: none; }
+.map-legend { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 12px; }
+.adder { display: flex; gap: 10px; align-items: end; }
+.adder .field { flex: 1; min-width: 0; }
+.btn-sm { background: none; border: 1px solid var(--brown); padding: 10px 16px; cursor: pointer; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.btn-sm:hover { background: var(--brown); color: var(--pearl); }
+.sub { display: grid; gap: 14px; padding: 18px 0 2px 18px; border-left: 1px solid var(--line-2); }
+
+.chip:focus-visible, .card:focus-visible, .tile:focus-visible, .btn:focus-visible, .link:focus-visible, .back:focus-visible, .btn-sm:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Welcome */
+html, body { overflow-x: clip; }
+.hero { position: relative; color: var(--white); min-height: 420px; display: grid; align-items: end; overflow: hidden; background: var(--brown); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; animation: settle 2.2s cubic-bezier(.2,.7,.2,1) both; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,12,7,.78), rgba(27,12,7,.15) 70%); }
+.hero-inner { position: relative; z-index: 1; padding-block: 120px 44px; max-width: 1240px; width: 100%; margin: 0 auto; }
+.hero .caps { color: rgba(255,255,255,.85); }
+.hero h1 { font-size: clamp(38px, 9vw, 84px); line-height: .98; text-transform: uppercase; letter-spacing: .04em; margin-top: 18px; max-width: 12em; }
+.intro { max-width: 1240px; margin: 0 auto; display: grid; gap: 48px; padding-block: 44px 160px; }
+.intro .lead { font-size: 19px; margin: 0; }
+.namebox { margin-top: 32px; max-width: 460px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 28px; color: var(--ink-2); font-size: 14px; }
+.facts span { display: flex; align-items: center; gap: 10px; }
+.facts span::before { content: ""; width: 14px; height: 1px; background: var(--blue); }
+.lead-card { position: relative; background: var(--pearl); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; overflow: hidden; min-height: 340px; }
+.lead-card .mono { position: absolute; right: 10px; top: 10px; font-family: var(--display); font-size: 150px; line-height: .78; color: var(--sand); opacity: .7; letter-spacing: -.02em; }
+.lead-card img { position: relative; width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: center 18%; display: block; }
+.lead-card .who { position: relative; padding: 26px 22px; align-self: end; }
+.lead-card .who .script { font-family: var(--script); font-size: 46px; line-height: 1; }
+.lead-card .who h3 { font-size: 26px; text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+.lead-card .who p { margin: 8px 0 0; color: var(--ink-2); font-size: 14px; font-weight: 300; }
+@media (min-width: 1000px) {
+  .hero { min-height: 62vh; }
+  .hero-inner { padding-block: 160px 64px; }
+  .intro { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 88px; padding-top: 72px; align-items: start; }
+  .lead-card .mono { font-size: 220px; }
+}
+
+/* Review */
+.brief { border-top: 2px solid var(--brown); }
+.bsec { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.bsec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.bsec-head h3 { font-size: 24px; text-transform: uppercase; letter-spacing: .06em; }
+.link { background: none; border: 0; padding: 4px 0; cursor: pointer; border-bottom: 1px solid var(--brown); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
+dl { margin: 0; display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 10px 22px; }
+dt { color: var(--ink-2); font-size: 14px; font-weight: 300; }
+dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 12px; } }
+.empty-sec { color: var(--ink-2); font-size: 14px; margin: 0; font-weight: 300; }
+.preview { font-size: 13px; color: var(--ink-2); border: 1px dashed var(--line-2); padding: 12px 14px; }
+.send-error { color: #9A3B26; font-size: 14px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Thank you */
+.steps-next { margin-top: 36px; border-top: 1px solid var(--line); }
+.steps-next div { display: grid; grid-template-columns: 2.4em 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.steps-next b { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 22px; color: var(--blue); }
+.steps-next p { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.25; }
+.steps-next p span { display: block; font-family: var(--body); color: var(--ink-2); font-size: 15px; margin-top: 4px; font-weight: 300; }
+.sign { margin-top: 36px; display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 22px; background: var(--pearl); padding: 18px; overflow: hidden; }
+.sign img { width: 128px; height: 152px; object-fit: cover; object-position: center 25%; display: block; }
+.sign div { padding: 0; }
+.sign .script { font-family: var(--script); font-size: 44px; line-height: 1; }
+.sign p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; }
+.also { margin-top: 18px; color: var(--ink-2); font-size: 15px; font-weight: 300; }
+
+/* Action bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (min-width: 1000px) { .bar { left: 46%; } .bar-inner { padding-left: 44px; padding-right: 44px; } .bar.full { left: 0; } }
+.back { background: none; border: 0; color: var(--ink-2); cursor: pointer; padding: 12px 0; display: flex; gap: 10px; align-items: center; }
+.back:hover { color: var(--brown); }
+.btn { background: var(--brown); color: var(--pearl); border: 0; min-height: 54px; padding: 0 30px; cursor: pointer; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; display: inline-flex; align-items: center; gap: 14px; transition: background .2s; margin-left: auto; }
+.btn:hover { background: #3A2219; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn svg { width: 18px; height: 10px; }
+@media (prefers-reduced-motion: reduce) { .spread, .photo img, .hero img { animation: none; } .rail { transition: none; } }
+</style>
+
+<header class="top">
+  <div class="top-inner gutter">
+    <img class="mark" alt="THE REZERVE" src="__LOGO_BROWN__">
+    <div class="where caps" id="where"></div>
+  </div>
+  <div class="rail" id="rail" style="width:0"></div>
+</header>
+
+<main id="app"></main>
+
+<div class="bar gutter" id="bar">
+  <div class="bar-inner">
+    <button class="back caps" id="back" type="button"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 5H1M5 1L1 5l4 4"/></svg>Back</button>
+    <button class="btn" id="next" type="button"><span id="nextLabel">Begin</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 5h16M13 1l4 4-4 4"/></svg></button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = "rezerve-intake-v3";
+  /* Review mode: nothing is required. Set to true once the questions are approved. */
+  const ENFORCE_REQUIRED = true;
+  /* Live delivery: paste the Apps Script web app URL here. Empty = preview mode (nothing is sent). */
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbwdIPn05KoEv0RIFs_WOu-pN0fzLGQ9oqlCOIzBKgUAFAfALC-li8pmfY3d0kGHCRe5/exec";
+
+  const IMG = {
+    hero: "__IMG_hero__", path: "__IMG_path__", buy: "__IMG_buy__", sell: "__IMG_sell__", both: "__IMG_both__", invest: "__IMG_invest__",
+    strategy: "__IMG_strategy__", home: "__IMG_home__", sale: "__IMG_sale__", timing: "__IMG_timing__", capital: "__IMG_capital__",
+    location: "__IMG_location__", nexthome: "__IMG_nexthome__", you: "__IMG_you__", final: "__IMG_final__", review: "__IMG_review__", thanks: "__IMG_thanks__", beckyPortrait: "__IMG_beckyPortrait__", beckySign: "__IMG_beckySign__"
+  };
+
+  const app = document.getElementById("app");
+  const nextBtn = document.getElementById("next"), nextLabel = document.getElementById("nextLabel"), backBtn = document.getElementById("back");
+  const bar = document.getElementById("bar"), whereEl = document.getElementById("where"), railEl = document.getElementById("rail");
+
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const val = (x, s) => typeof x === "function" ? x(s) : x;
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+  const buying = s => s.path === "buy" || s.path === "both";
+  const selling = s => s.path === "sell" || s.path === "both";
+  const investing = s => s.path === "invest";
+  const investBuying = s => investing(s) && s.investSide !== "Selling";
+  const investSelling = s => investing(s) && (s.investSide === "Selling" || s.investSide === "Both");
+  const first = () => (state.firstName || "").trim().split(/\s+/)[0] || "";
+
+  /* Market areas: THE REZERVE Market Collection plus intown. Coordinates are approximate area centers. */
+  const AREAS = [
+    ["Forsyth County", 34.207, -84.14, "r"], ["Cherokee", 34.14, -84.5, "r"], ["North Gwinnett", 34.07, -84.07, "r"],
+    ["Alpharetta", 34.075, -84.294, "r"], ["Johns Creek", 34.02, -84.19, "r"], ["Roswell / Milton", 34.03, -84.36, "l"],
+    ["East Cobb", 33.985, -84.45, "l"], ["Central Cobb", 33.95, -84.56, "l"], ["Dunwoody", 33.95, -84.31, "r"],
+    ["Sandy Springs", 33.925, -84.375, "l"], ["Brookhaven", 33.865, -84.33, "r"], ["Vinings / Smyrna", 33.87, -84.49, "l"],
+    ["Buckhead", 33.842, -84.38, "l"], ["Intown", 33.775, -84.368, "l"], ["Decatur", 33.775, -84.296, "r"], ["Southwest Atlanta", 33.71, -84.47, "l"]
+  ];
+  const PX = (lat, lon) => [(lon + 84.872) * 646, (34.25 - lat) * 780];
+  const pathD = pts => pts.map(([a, b], i) => { const [x, y] = PX(a, b); return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }).join(" ");
+  const ROADS = {
+    i285: [[33.925,-84.36],[33.915,-84.29],[33.89,-84.255],[33.84,-84.245],[33.77,-84.235],[33.705,-84.27],[33.655,-84.33],[33.645,-84.41],[33.665,-84.48],[33.72,-84.515],[33.79,-84.52],[33.86,-84.485],[33.905,-84.43],[33.925,-84.36]],
+    i75: [[33.749,-84.39],[33.80,-84.41],[33.86,-84.46],[33.93,-84.5],[34.0,-84.56],[34.06,-84.62],[34.1,-84.66],[34.17,-84.75],[34.25,-84.82]],
+    i575: [[34.03,-84.575],[34.1,-84.52],[34.2,-84.49],[34.28,-84.47]],
+    i85: [[33.749,-84.39],[33.8,-84.37],[33.84,-84.33],[33.9,-84.27],[33.96,-84.17],[34.02,-84.09],[34.09,-84.01],[34.13,-83.98],[34.2,-83.86],[34.25,-83.78]],
+    ga400: [[33.84,-84.365],[33.93,-84.36],[34.0,-84.33],[34.07,-84.275],[34.15,-84.2],[34.22,-84.13],[34.28,-84.09]],
+    i20: [[33.73,-84.9],[33.74,-84.66],[33.75,-84.5],[33.749,-84.39],[33.71,-84.25],[33.68,-84.1],[33.665,-83.98],[33.65,-83.74]],
+    i75s: [[33.749,-84.39],[33.68,-84.41],[33.62,-84.43]],
+    river: [[34.16,-84.06],[34.07,-84.14],[34.0,-84.25],[33.99,-84.33],[34.0,-84.37],[33.96,-84.41],[33.9,-84.44],[33.86,-84.465],[33.8,-84.5],[33.75,-84.54],[33.68,-84.6],[33.62,-84.66]]
+  };
+  const LAKES = [[[34.15,-84.06],[34.19,-84.1],[34.23,-84.07],[34.28,-84.05],[34.28,-83.98],[34.22,-83.98],[34.18,-84.02],[34.15,-84.06]],
+    [[34.14,-84.66],[34.17,-84.61],[34.16,-84.56],[34.13,-84.58],[34.12,-84.63],[34.11,-84.66]]];
+  function mapSVG() {
+    const on = state.areas || [];
+    const roads = ["i75", "i575", "i85", "ga400", "i20", "i75s"].map(k => `<path d="${pathD(ROADS[k])}" fill="none" stroke="#CBBFB1" stroke-width="2"/>`).join("");
+    const shield = (t, lat, lon) => { const [x, y] = PX(lat, lon); return `<text x="${x}" y="${y}" font-family="Jost, sans-serif" font-size="12" letter-spacing="1.5" fill="#8D7F73" font-style="italic">${t}</text>`; };
+    const pins = AREAS.map(([n, lat, lon, side]) => {
+      const [x, y] = PX(lat, lon), sel = on.includes(n);
+      const tx = side === "r" ? x + 13 : side === "l" ? x - 13 : x, ty = side === "b" ? y + 30 : side === "t" ? y - 18 : y + 5, anchor = side === "r" ? "start" : side === "l" ? "end" : "middle";
+      return `<g class="pin${sel ? " on" : ""}" data-id="areas" data-v="${esc(n)}" data-multi="1" tabindex="0" role="checkbox" aria-checked="${sel}" aria-label="${esc(n)}">
+        <circle class="hit" cx="${x}" cy="${y}" r="20"/><circle class="halo" cx="${x}" cy="${y}" r="24"/><circle class="ring" cx="${x}" cy="${y}" r="7.5"/><circle class="core" cx="${x}" cy="${y}" r="3"/>
+        <text x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(n)}</text></g>`;
+    }).join("");
+    return `<div class="mapwrap"><div class="mapscroll"><svg class="map" viewBox="0 0 720 460" role="group" aria-label="Map of metro Atlanta areas">
+      <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#E1D8CC"/></pattern></defs>
+      <rect x="0" y="0" width="720" height="460" fill="#FEF7F2"/><rect x="0" y="0" width="720" height="460" fill="url(#dots)" opacity=".7"/>
+      ${LAKES.map(l => `<path d="${pathD(l)}Z" fill="#879CA5" opacity=".3"/>`).join("")}
+      <path d="${pathD(ROADS.river)}" fill="none" stroke="#879CA5" stroke-width="2.4" opacity=".65" stroke-linecap="round"/>
+      ${roads}
+      <path d="${pathD(ROADS.i285)}Z" fill="#E1D8CC" fill-opacity=".28" stroke="#1B0C07" stroke-width="1.2" opacity=".55"/>
+      ${shield("I-285", 33.695, -84.36)}${shield("GA 400", 34.17, -84.225)}${shield("I-75", 34.12, -84.74)}${shield("I-85", 33.93, -84.17)}${shield("Chattahoochee", 33.74, -84.85)}${shield("Lake Lanier", 34.225, -84.02)}${shield("Lake Allatoona", 34.185, -84.71)}
+      <g transform="translate(34 40)" fill="none" stroke="#1B0C07" opacity=".55"><circle r="15" stroke-width=".8"/><path d="M0 -10 L4 6 L0 3 L-4 6 Z" fill="#1B0C07" stroke="none"/><text y="-20" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="#1B0C07" stroke="none">N</text></g>
+      <text x="704" y="446" text-anchor="end" font-family="Jost, sans-serif" font-size="10" letter-spacing="2.5" fill="#8D7F73">METRO ATLANTA</text>
+      ${pins}</svg></div>
+      <div class="map-legend"><span>Tap an area to add it<span class="swipe">. Swipe to see more</span></span><span>${on.length ? on.length + " selected" : "Approximate locations"}</span></div></div>`;
+  }
+
+  const DISTRICTS = ["Atlanta Public Schools", "City Schools of Decatur", "Fulton County", "DeKalb County", "Cobb County", "Marietta City", "Gwinnett County", "Forsyth County", "Cherokee County", "Private or independent"];
+  const STEPS_K = [300, 400, 500, 600, 700, 800, 900, 1000, 1250, 1500, 1750, 2000, 2500, 3000, 4000, 5000, 7500];
+  const money = k => k >= 1000 ? "$" + (k / 1000).toString() + "M" : "$" + k + "K";
+  const rangeText = (lo, hi) => {
+    if (lo == null || hi == null) return "";
+    const L = STEPS_K[lo], H = STEPS_K[hi], top = STEPS_K.length - 1;
+    if (hi === top) return lo === hi ? money(L) + "+" : money(L) + " to " + money(H) + "+";
+    return lo === hi ? "Around " + money(L) : money(L) + " to " + money(H);
+  };
+  const PRIORITIES = {
+    buy: ["Knowing the neighborhoods", "Hearing about homes before they hit the market", "Instant alerts on new listings", "Winning in multiple offers", "Strong negotiation", "Flexible showing schedule", "Trusted lenders, inspectors and contractors"],
+    sell: ["Pricing strategy backed by data", "Premium photography and marketing", "Prep and staging guidance", "Reaching qualified buyers quickly", "Strong negotiation", "Clear updates through closing", "Trusted contractors, cleaners and movers"],
+    both: ["Timing the sale and purchase together", "Pricing strategy backed by data", "Premium marketing for my home", "Finding the right next home", "Strong negotiation on both sides", "Clear updates from start to finish", "Trusted lenders and movers"],
+    invest: ["Clear deal analysis and returns", "Off-market opportunities", "Rental and resale insight", "Zoning and development knowledge", "Contractor and property manager network", "Speed when the right deal appears", "Help with a 1031 exchange"]
+  };
+
+  const SCREENS = [
+    { id: "path", img: "path", word: "Welcome", section: "Your move",
+      title: s => first() ? `${esc(first())}, what brings <em>you</em> here?` : "What brings <em>you</em> here?",
+      lead: "Choose the one that fits. Every question after this is tailored to it.",
+      fields: [{ t: "tiles", id: "path", auto: true, req: true, options: [
+        ["buy", "Buy a home", "First home, next home, or a second home"],
+        ["sell", "Sell my home", "Price it right, present it beautifully"],
+        ["both", "Sell and buy", "Move up, downsize, or relocate locally"],
+        ["invest", "Invest", "Rentals, renovation, development, 1031"]] }] },
+
+    { id: "strategy", img: "strategy", word: "Strategy", section: "Strategy", when: investing,
+      title: "Let's talk <em>strategy</em>.", lead: "This tells us what a good deal looks like to you.",
+      fields: [
+        { t: "chips", id: "investSide", req: true, label: "Are you buying or selling?", options: ["Buying", "Selling", "Both"] },
+        { t: "chips", id: "investStrategy", multi: true, req: true, label: "Strategy", hint: "Choose all that apply.", options: ["Long-term rental", "Short-term rental", "Renovate and resell", "Small multifamily", "New construction or development", "Land", "Still deciding"] },
+        { t: "chips", id: "investExperience", label: "Experience", options: ["This is my first", "I own 1 to 3", "I own 4 or more"] }] },
+
+    { id: "home", img: "home", word: "Your home", section: s => investing(s) ? "The property" : "Your home", when: s => selling(s) || investSelling(s),
+      title: s => investing(s) ? "The property you're <em>selling</em>." : "The home you're <em>selling</em>.", lead: "Just the basics. We'll pull the records and recent sales before we meet.",
+      fields: [
+        { t: "text", id: "sellAddress", req: true, label: "Property address", ph: "Street, city, ZIP", ac: "street-address" },
+        { t: "chips", id: "sellType", label: "Type of home", options: ["Single-family", "Townhome", "Condo", "Multifamily", "Land"] },
+        { t: "chips", id: "sellOccupancy", label: "Who lives there now?", options: s => investing(s) ? ["Tenants", "It's vacant", "Short-term guests"] : ["We do", "Tenants", "It's vacant"] },
+        { t: "chips", id: "sellUpdates", multi: true, label: "Updates since you bought it", hint: "Choose any that apply.", options: ["Kitchen", "Bathrooms", "Roof", "HVAC", "Windows", "Flooring", "Fresh paint", "Landscaping", "Nothing major"] },
+        { t: "area", id: "sellNotes", label: "Anything we should know?", ph: "A repair you've been putting off, a feature buyers will love..." }] },
+
+    { id: "sale", img: "sale", word: "The sale", section: "The sale", when: s => selling(s) || investSelling(s),
+      title: "What does a great sale look like <em>to you</em>?", lead: "Every sale balances price, speed and convenience. Your priority shapes the whole plan.",
+      fields: [
+        { t: "cards", id: "salePriority", options: [
+          ["Top dollar", "Top dollar", "Worth extra prep and patience"],
+          ["Speed", "A quick sale", "Timing matters more than the last dollar"],
+          ["Convenience", "Minimal disruption", "Fewer showings, less upheaval at home"],
+          ["Balance", "A balance of all three", "Help me find the right trade-off"]] },
+        { t: "chips", id: "sellValue", label: "What do you think it's worth?", hint: "Your gut number is fine. We'll bring the data.", options: ["Under $500K", "$500K to $750K", "$750K to $1M", "$1M to $1.5M", "$1.5M to $2.5M", "$2.5M+", "I'd like your opinion"] },
+        { t: "chips", id: "sellTimeline", req: true, when: s => !buying(s), label: "When would you like to be sold?", options: ["As soon as possible", "1 to 3 months", "3 to 6 months", "6 months or more", "Just exploring"] }] },
+
+    { id: "timing", img: "timing", word: "Timing", section: "Timing", when: buying,
+      title: s => s.path === "both" ? "How should we <em>sequence</em> the move?" : "When would you like to be <em>home</em>?",
+      lead: s => s.path === "both" ? "Selling and buying at once is all about timing. This is where we start planning it." : "A rough window is all we need.",
+      fields: [
+        { t: "chips", id: "moveWhen", req: true, label: "Ideal move-in", options: ["Within 30 days", "1 to 3 months", "3 to 6 months", "6 to 12 months", "Just exploring"] },
+        { t: "cards", id: "sequence", when: s => s.path === "both", label: "Which comes first?", options: [
+          ["Sell first", "Sell first", "Use the proceeds for the next purchase"],
+          ["Buy first", "Buy first", "Secure the next home, then sell"],
+          ["Together", "Close both together", "One coordinated move"],
+          ["Not sure", "Not sure yet", "Let's work it out together"]] },
+        { t: "chips", id: "living", when: s => s.path === "buy", label: "Where are you living now?", options: ["Renting", "I own and I'm keeping it", "With family", "Relocating to Atlanta"] },
+        { t: "text", id: "leaseEnd", when: s => s.path === "buy" && s.living === "Renting", label: "When does your lease end?", ph: "Month and year" },
+        { t: "text", id: "relocFrom", when: s => s.path === "buy" && s.living === "Relocating to Atlanta", label: "Where are you moving from?", ph: "City, state" }] },
+
+    { id: "capital", img: "capital", word: "Capital", section: "Capital", when: investBuying,
+      title: "What are you working <em>with</em>?", lead: "Ranges are fine. This keeps us from showing you deals that don't fit.",
+      fields: [
+        { t: "range", id: "budget", label: "Purchase price range" },
+        { t: "chips", id: "investFinancing", label: "How are you financing?", options: ["Cash", "Conventional loan", "DSCR or investor loan", "Hard money", "Not sure yet"] },
+        { t: "chips", id: "is1031", label: "Is this part of a 1031 exchange?", options: ["Yes", "No", "Maybe"] },
+        { t: "text", id: "exchangeDate", when: s => s.is1031 === "Yes", label: "When did (or will) the sale close?", ph: "Month, day, year", hint: "You have 45 days from that closing to identify replacement property." },
+        { t: "chips", id: "investWhen", req: true, label: "When do you want to buy?", options: ["When the right deal appears", "Within 3 months", "3 to 6 months", "6 months or more"] }] },
+
+    { id: "location", img: "location", word: "Location", section: "Location", when: s => buying(s) || investBuying(s),
+      title: s => investing(s) ? "Where do you want to <em>invest</em>?" : "Where do you see <em>yourself</em>?",
+      lead: "Tap the areas that interest you, then add any neighborhood, city or ZIP we didn't show.",
+      fields: [
+        { t: "map", id: "areas", req: s => !investing(s) },
+        { t: "chips", id: "schoolsMatter", when: s => !investing(s), label: "Are schools part of the decision?", options: ["Yes", "Not right now", "No"] },
+        { t: "chips", id: "districts", multi: true, when: s => !investing(s) && s.schoolsMatter === "Yes", label: "School districts", options: DISTRICTS },
+        { t: "text", id: "commute", when: s => !investing(s), label: "Where will you commute to most?", ph: "Office, school or airport", hint: "It helps us weigh traffic, which matters a lot here." }] },
+
+    { id: "nexthome", img: "nexthome", word: "The home", section: "The home", when: buying,
+      title: "Describe the <em>next home</em>.", lead: "Must-haves only. We'll find the rest together.",
+      fields: [
+        { t: "range", id: "budget", req: true, label: "Purchase price range" },
+        { t: "chips", id: "financing", label: "Financing", options: ["Pre-approved", "Talking to a lender", "Haven't started", "Paying cash"] },
+        { t: "chips", id: "lenderIntro", when: s => s.financing === "Haven't started" || s.financing === "Talking to a lender", label: "Would an intro to a lender we trust help?", options: ["Yes, please", "No thanks"] },
+        { t: "chips", id: "homeType", multi: true, label: "Type of home", options: ["Single-family", "Townhome", "Condo", "New construction", "Land to build on"] },
+        { t: "chips", id: "beds", label: "Bedrooms, at least", options: ["1", "2", "3", "4", "5+"] },
+        { t: "chips", id: "baths", label: "Bathrooms, at least", options: ["1", "2", "3", "4", "5+"] },
+        { t: "chips", id: "mustHaves", multi: true, label: "Must-haves", hint: "Choose any that are non-negotiable.", options: ["Primary on main", "Garage", "Flat, usable yard", "Pool", "Home office", "Finished basement", "In-law suite", "Open floor plan", "Outdoor living", "Stepless entry", "Walkable to shops"] },
+        { t: "text", id: "mustOther", label: "Anything else on the must-have list?", ph: "A three-car garage, a view, room for a gym..." }] },
+
+    { id: "you", img: "you", word: "Contact", section: "Contact",
+      title: "How should we <em>reach you</em>?", lead: "Only our team sees this. We never share it.",
+      fields: [
+        { t: "text", id: "fullName", label: "Full name", ph: "First and last", ac: "name", req: true },
+        { t: "row", fields: [
+          { t: "tel", id: "phone", label: "Mobile", ph: "(404) 555-0123", ac: "tel", req: true },
+          { t: "email", id: "email", label: "Email", ph: "you@example.com", ac: "email", req: true }] },
+        { t: "chips", id: "contactBy", req: true, label: "Best way to reach you", options: ["Text", "Call", "Email"] },
+        { t: "chips", id: "contactTime", label: "Best time", options: ["Morning", "Midday", "Evening", "Anytime"] },
+        { t: "chips", id: "partner", label: "Is anyone deciding with you?", options: ["Just me", "My spouse or partner", "Someone else"] },
+        { t: "group", when: s => s.partner && s.partner !== "Just me", fields: [
+          { t: "text", id: "pName", label: "Their name", ph: "First and last" },
+          { t: "row", fields: [
+            { t: "tel", id: "pPhone", label: "Their mobile", ph: "(404) 555-0123" },
+            { t: "email", id: "pEmail", label: "Their email", ph: "them@example.com" }] }] }] },
+
+    { id: "final", img: "final", word: "Details", section: "Last details",
+      title: "A few <em>personal</em> details.", lead: "This is how we tailor the way we work with you.",
+      fields: [
+        { t: "chips", id: "priorities", multi: true, max: 3, label: "What matters most from your advisor?", hint: "Choose up to three.", options: s => PRIORITIES[s.path] || PRIORITIES.buy },
+        { t: "chips", id: "pets", when: s => !investing(s), label: s => selling(s) && !buying(s) ? "Any pets we should plan showings around?" : "Any pets the next home needs to suit?", options: ["Yes", "No"] },
+        { t: "text", id: "petNames", when: s => s.pets === "Yes" && !investing(s), label: "Tell us about them", ph: "Biscuit, golden retriever" },
+        { t: "text", id: "birthday", label: "Your birthday", ph: "MM/DD", hint: "Month and day only. We like to remember it.", inputmode: "numeric", maxlength: 5 },
+        { t: "text", id: "referral", label: "How did you hear about us?", ph: "A friend's name, Instagram, an open house..." },
+        { t: "area", id: "notes", label: "Anything else on your mind?", ph: "Questions, concerns, a must-see street..." }] },
+
+    { id: "review", img: "review", word: "Your brief", section: "Review",
+      title: s => first() ? `Your brief, <em>${esc(first())}</em>.` : "Your <em>brief</em>.", lead: "Look it over and tap Edit to change anything. This is where our first conversation starts." }
+  ];
+
+  const visible = () => state.path ? SCREENS.filter(sc => !sc.when || sc.when(state)) : SCREENS.filter(sc => sc.id === "path");
+  const contentCount = () => visible().filter(s => s.id !== "review").length;
+  let cur = -1, returnToReview = false;
+
+  const fieldVisible = f => !f.when || f.when(state);
+  function labelRow(f) {
+    const L = val(f.label, state); if (!L) return "";
+    const count = f.max ? `<span>${(state[f.id] || []).length} of ${f.max}</span>` : "";
+    return `<div class="q-label${isReq(f) ? " is-req" : ""}" id="lbl-${f.id}">${esc(L)}${count}</div>${f.hint ? `<div class="q-help">${esc(f.hint)}</div>` : ""}`;
+  }
+  const chipBtn = (id, v, on, multi, dis) => `<button type="button" class="chip" data-id="${id}" data-v="${esc(v)}" data-multi="${multi ? 1 : 0}" aria-pressed="${on}"${dis ? " disabled" : ""}>${esc(v)}</button>`;
+
+  function renderField(f) {
+    if (!fieldVisible(f)) return "";
+    if (f.t === "row") return `<div class="row2">${f.fields.map(renderField).join("")}</div>`;
+    if (f.t === "group") return `<div class="sub">${f.fields.map(renderField).join("")}</div>`;
+    const v = state[f.id];
+    switch (f.t) {
+      case "text": case "tel": case "email":
+        return `<div class="q"><label class="q-label${isReq(f) ? " is-req" : ""}" for="${f.id}">${esc(val(f.label, state))}</label>${f.hint ? `<div class="q-help">${esc(f.hint)}</div>` : ""}
+          <input class="field" id="${f.id}" type="${f.t}" value="${esc(v)}" placeholder="${esc(f.ph || "")}" autocomplete="${f.ac || "off"}"${f.inputmode ? ` inputmode="${f.inputmode}"` : ""}${f.maxlength ? ` maxlength="${f.maxlength}"` : ""}></div>`;
+      case "area":
+        return `<div class="q"><label class="q-label" for="${f.id}">${esc(val(f.label, state))}</label><textarea class="field" id="${f.id}" placeholder="${esc(f.ph || "")}">${esc(v)}</textarea></div>`;
+      case "chips": {
+        const opts = val(f.options, state), arr = Array.isArray(v) ? v : [], full = f.max && arr.length >= f.max;
+        return `<div class="q" role="group" aria-labelledby="lbl-${f.id}">${labelRow(f)}<div class="chips">${opts.map(o => chipBtn(f.id, o, f.multi ? arr.includes(o) : v === o, f.multi, f.multi && full && !arr.includes(o))).join("")}</div></div>`;
+      }
+      case "cards":
+        return `<div class="q" role="group"${f.label ? ` aria-labelledby="lbl-${f.id}"` : ""}>${labelRow(f)}<div class="cards">${val(f.options, state).map(([k, t, d], i) =>
+          `<button type="button" class="card" data-id="${f.id}" data-v="${esc(k)}" data-multi="0" aria-pressed="${v === k}"><span class="rn">${ROMAN[i]}.</span><span><strong>${esc(t)}</strong><small>${esc(d)}</small></span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div></div>`;
+      case "tiles":
+        return `<div class="tiles">${f.options.map(([k, t, d]) => `<button type="button" class="tile" data-id="${f.id}" data-v="${k}" data-multi="0" data-auto="1" aria-pressed="${v === k}"><img src="${IMG[k]}" alt=""><span class="chk" aria-hidden="true"></span><span><strong>${esc(t)}</strong><small>${esc(d)}</small></span></button>`).join("")}</div>`;
+      case "range": {
+        const lo = state.budgetLo, hi = state.budgetHi, set = lo != null && hi != null, a = set ? lo : 3, b = set ? hi : 9, max = STEPS_K.length - 1;
+        return `<div class="q">${labelRow(f)}<div class="range-out${set ? "" : " empty"}" id="rangeOut">${set ? esc(rangeText(lo, hi)) : "Slide to set your range"}</div>
+          <div class="range"><div class="track"></div><div class="fill" id="rangeFill" style="left:${a / max * 100}%;right:${100 - b / max * 100}%"></div>
+          <input type="range" id="budgetLo" min="0" max="${max}" value="${a}" aria-label="Minimum price"><input type="range" id="budgetHi" min="0" max="${max}" value="${b}" aria-label="Maximum price"></div>
+          <div class="range-scale"><span>$300K</span><span>$1M</span><span>$2.5M</span><span>$7.5M+</span></div></div>`;
+      }
+      case "map": {
+        const extra = state.areasOther || [];
+        return `<div class="q"><div class="q-label${isReq(f) ? " is-req" : ""}">Areas</div>${mapSVG()}
+          <div class="q-label" style="margin-top:14px">Or add your own <span>Neighborhood, city or ZIP</span></div>
+          <div class="adder"><input class="field" id="areaAdd" placeholder="e.g. Virginia-Highland or 30305" autocomplete="off"><button type="button" class="btn-sm" id="areaAddBtn">Add</button></div>
+          ${extra.length ? `<div class="chips">${extra.map(x => `<button type="button" class="chip x" data-remove="${esc(x)}" aria-label="Remove ${esc(x)}">${esc(x)} <span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}
+          <div class="chips" aria-label="Areas as a list">${AREAS.map(([n]) => chipBtn("areas", n, (state.areas || []).includes(n), true)).join("")}${chipBtn("areas", investing(state) ? "Anywhere the numbers work" : "Open to suggestions", (state.areas || []).includes(investing(state) ? "Anywhere the numbers work" : "Open to suggestions"), true)}</div></div>`;
+      }
+    }
+    return "";
+  }
+
+  function spread(sc, idx, body) {
+    const ghost = idx === "review" ? "RZ<br>RV" : ROMAN[idx];
+    return `<section class="spread">
+      <div class="photo"><img src="${IMG[sc.img]}" alt=""><div class="tag"><span class="script">${esc(sc.word)}</span></div></div>
+      <div class="content gutter"><div class="ghost" aria-hidden="true">${ghost}</div><div class="content-inner">
+        <div class="kicker caps">${idx === "review" ? "Review" : "Chapter " + ROMAN[idx]}</div>
+        <h2>${val(sc.title, state)}</h2><p class="lead">${esc(val(sc.lead, state))}</p>
+        <div class="answers">${body}</div>${sc.fields && flat(sc.fields).some(isReq) ? `<p class="req-note">* Required</p>` : ""}</div></div></section>`;
+  }
+
+  function welcome() {
+    return `<section class="spread" style="display:block">
+      <div class="hero"><img src="${IMG.hero}" alt=""><div class="hero-inner gutter">
+        <div class="caps">Private client intake</div>
+        <h1>One intake. One timeline. One standard of excellence.</h1></div></div>
+      <div class="intro gutter">
+        <div>
+          <p class="lead">A few minutes here means our first conversation starts with your goals, not a questionnaire. Your answers shape how we search, price and plan around you.</p>
+          <div class="namebox q"><label class="q-label${ENFORCE_REQUIRED ? " is-req" : ""}" for="firstName">First, what should we call you?</label>
+            <input class="field" id="firstName" placeholder="Your first name" autocomplete="given-name" value="${esc(state.firstName)}"></div>
+          <div class="facts"><span>About 4 minutes</span><span>Saves as you go</span><span>Seen only by our team</span></div>
+        </div>
+        <div class="lead-card">
+          <div class="mono" aria-hidden="true">RZ<br>RV</div>
+          <img src="${IMG.beckyPortrait}" alt="Becky Nguyen">
+          <div class="who"><div class="script">Welcome</div><h3>Becky Nguyen</h3><p>Founder &amp; Real Estate Advisor<br>Your answers come straight to Becky and her team.</p></div>
+        </div>
+      </div></section>`;
+  }
+
+  const SHORT = { path: "Working on", sellAddress: "Address", sellType: "Type", sellOccupancy: "Occupied by", sellUpdates: "Updates", sellNotes: "Notes", salePriority: "Priority", sellValue: "Owner's estimate", sellTimeline: "Timeline", moveWhen: "Move-in", sequence: "Sequence", living: "Living now", leaseEnd: "Lease ends", relocFrom: "Moving from", investSide: "Buying or selling", investStrategy: "Strategy", investExperience: "Experience", investFinancing: "Financing", is1031: "1031 exchange", exchangeDate: "Sale closed", investWhen: "Buying", schoolsMatter: "Schools matter", districts: "Districts", commute: "Commute", financing: "Financing", lenderIntro: "Lender intro", homeType: "Home type", beds: "Bedrooms", baths: "Bathrooms", mustHaves: "Must-haves", mustOther: "Other must-haves", fullName: "Name", phone: "Mobile", email: "Email", contactBy: "Reach by", contactTime: "Best time", partner: "Deciding with", pName: "Their name", pPhone: "Their mobile", pEmail: "Their email", priorities: "Top priorities", pets: "Pets", petNames: "About the pets", birthday: "Birthday", referral: "Found us through", notes: "Notes" };
+  const PATH_NAMES = { buy: "Buying a home", sell: "Selling a home", both: "Selling and buying", invest: "Investing" };
+  function flat(list) { const out = []; (list || []).forEach(f => { if (!fieldVisible(f)) return; if (f.t === "row" || f.t === "group") out.push(...flat(f.fields)); else out.push(f); }); return out; }
+  function display(f) {
+    if (f.t === "range") return rangeText(state.budgetLo, state.budgetHi);
+    if (f.t === "map") return [...(state.areas || []), ...(state.areasOther || [])].join(", ");
+    if (f.t === "tiles") return PATH_NAMES[state.path] || "";
+    const v = state[f.id];
+    return Array.isArray(v) ? v.join(", ") : v ? String(v) : "";
+  }
+  function sections() {
+    return visible().filter(s => s.fields).map(s => ({ id: s.id, title: val(s.section, state), rows: flat(s.fields).map(f => {
+      const d = display(f); if (!d) return null;
+      return [f.t === "range" ? "Price range" : f.t === "map" ? "Areas" : SHORT[f.id] || val(f.label, state), d];
+    }).filter(Boolean) }));
+  }
+  function reviewHTML() {
+    return `<div class="brief">${sections().map(s => `<div class="bsec"><div class="bsec-head"><h3>${esc(s.title)}</h3><button class="link" type="button" data-edit="${s.id}">Edit</button></div>${s.rows.length ? `<dl>${s.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : `<p class="empty-sec">Nothing added yet.</p>`}</div>`).join("")}</div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <p class="send-error" id="sendError" hidden>We couldn't send your brief. Check your connection and tap Submit again.</p>
+      ${ENDPOINT ? "" : '<p class="preview">Preview: answers are not sent anywhere yet. Submitting shows the confirmation screen only.</p>'}`;
+  }
+  function doneHTML() {
+    const how = { Text: "a text", Call: "a call", Email: "an email" }[state.contactBy] || "a note";
+    const s1 = { buy: ["We build your search", "Neighborhoods, price points and the homes worth seeing first."],
+      sell: ["We prepare your pricing analysis", "Recent sales, active competition and how to position your home."],
+      both: ["We map both sides of the move", "A pricing view on your home and a search plan for the next one."],
+      invest: ["We screen for deals that fit", "Areas, price points and returns that match your strategy."] }[state.path] || ["We review your brief", "Before we talk, we pull the market data that fits what you shared."];
+    const sc = { img: "review", word: "Thank you" };
+    const body = `<div class="steps-next">
+        <div><b>i.</b><p>${esc(s1[0])}<span>${esc(s1[1])}</span></p></div>
+        <div><b>ii.</b><p>Expect ${how} from us<span>${state.contactTime && state.contactTime !== "Anytime" ? "In the " + esc(state.contactTime.toLowerCase()) + ", as you asked." : "To set up a time that works for you."}</span></p></div>
+        <div><b>iii.</b><p>Your strategy session<span>A plan built around your timeline and goals.</span></p></div></div>
+      <div class="sign"><img src="${IMG.beckySign}" alt="Becky Nguyen"><div><div class="script">Becky Nguyen</div><p>Founder &amp; Real Estate Advisor<br>THE REZERVE</p></div></div>
+      ${buying(state) ? '<p class="also">Inga Charlamova, our buyer specialist, works alongside Becky on every search.</p>' : ""}
+      ${ENDPOINT ? "" : '<p class="preview" style="margin-top:24px">Preview: in the live version, the brief reaches the team inbox here.</p>'}`;
+    return `<section class="spread"><div class="photo"><img src="${IMG.thanks}" alt=""><div class="tag"><span class="script">Thank you</span></div></div>
+      <div class="content gutter"><div class="ghost" aria-hidden="true">RZ<br>RV</div><div class="content-inner"><div class="kicker caps">Received</div>
+      <h2>Thank you${first() ? ", <em>" + esc(first()) + "</em>" : ""}.</h2><p class="lead">Your brief is with Becky and the team. Here's what happens next.</p>${body}</div></div></section>`;
+  }
+
+  function render(toTop) {
+    const vis = visible();
+    let label = "Continue", where = "", pct = 0;
+    bar.hidden = false; backBtn.style.visibility = "visible"; bar.classList.remove("full");
+    if (cur === -1) { app.innerHTML = welcome(); label = "Begin"; backBtn.style.visibility = "hidden"; bar.classList.add("full"); }
+    else if (cur === "done") { app.innerHTML = doneHTML(); bar.hidden = true; pct = 100; }
+    else {
+      const sc = vis[cur], n = contentCount();
+      if (sc.id === "review") { label = "Submit"; where = "Review"; pct = 100; }
+      else { where = `<span>${esc(val(sc.section, state))}</span><b>${ROMAN[cur]}${state.path ? " / " + ROMAN[n - 1] : ""}</b>`; pct = Math.round(cur / n * 100); }
+      if (returnToReview && sc.id !== "review") label = "Back to review";
+      app.innerHTML = spread(sc, sc.id === "review" ? "review" : cur, sc.id === "review" ? reviewHTML() : sc.fields.map(renderField).join(""));
+    }
+    const ms = app.querySelector(".mapscroll");
+    if (ms) { ms.scrollLeft = window.__mapX != null ? window.__mapX : (ms.scrollWidth - ms.clientWidth) / 2; ms.addEventListener("scroll", () => { window.__mapX = ms.scrollLeft; }, { passive: true }); }
+    whereEl.innerHTML = where; railEl.style.width = pct + "%"; nextLabel.textContent = label;
+    if (toTop) { window.scrollTo(0, 0); const h = app.querySelector("h1, h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  }
+  function refresh() {
+    const y = window.scrollY, a = document.activeElement, key = a && a.dataset && a.dataset.id ? [a.dataset.id, a.dataset.v, a.tagName] : null;
+    const imgs = [...app.querySelectorAll(".photo img, .tile img")];
+    render(false);
+    app.querySelectorAll(".photo img").forEach(i => i.style.animation = "none");
+    window.scrollTo(0, y);
+    if (key) { const el = [...app.querySelectorAll("[data-id]")].find(b => b.dataset.id === key[0] && b.dataset.v === key[1] && b.tagName === key[2]); if (el) el.focus({ preventScroll: true }); }
+  }
+
+  function isReq(f) { return ENFORCE_REQUIRED && (typeof f.req === "function" ? f.req(state) : !!f.req); }
+  function problem(f) {
+    if (f.t === "range") return state.budgetLo == null || state.budgetHi == null ? "Slide to set a range, even a rough one." : null;
+    if (f.t === "map") return (state.areas || []).length || (state.areasOther || []).length ? null : "Tap at least one area, add your own, or choose Open to suggestions.";
+    const v = state[f.id], empty = v == null || String(v).trim() === "" || (Array.isArray(v) && !v.length);
+    if (empty) return f.t === "chips" || f.t === "cards" || f.t === "tiles" ? "Choose one to continue." : "Please fill this in.";
+    if (f.t === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim())) return "That email doesn't look complete.";
+    if (f.t === "tel" && String(v).replace(/\D/g, "").length < 10) return "Please include the full number with area code.";
+    return null;
+  }
+  function missingRequired(sc) {
+    if (!ENFORCE_REQUIRED || !sc.fields) return null;
+    for (const f of flat(sc.fields)) { if (!isReq(f)) continue; const msg = problem(f); if (msg) return { f, msg }; }
+    return null;
+  }
+  function flagMissing(miss) {
+    const id = miss.f.id;
+    const el = miss.f.t === "range" ? document.getElementById("budgetLo") : (document.getElementById(id) || app.querySelector(`[data-id="${id}"]`));
+    if (!el) return;
+    app.querySelectorAll(".q.need").forEach(q => { q.classList.remove("need"); const m = q.querySelector(".q-need"); if (m) m.remove(); });
+    const q = el.closest(".q") || el.parentElement;
+    q.classList.add("need");
+    const m = document.createElement("div"); m.className = "q-need"; m.setAttribute("role", "alert"); m.textContent = miss.msg; q.appendChild(m);
+    q.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (el.focus) el.focus({ preventScroll: true });
+  }
+  async function submit() {
+    if (!ENDPOINT) return true;
+    const err = document.getElementById("sendError"); err.hidden = true; nextBtn.disabled = true; nextLabel.textContent = "Sending";
+    const payload = { name: state.fullName || state.firstName || "", email: state.email || "", phone: state.phone || "", goals: [PATH_NAMES[state.path] || "Intake"], timeline: state.moveWhen || state.sellTimeline || state.investWhen || "", budget: rangeText(state.budgetLo, state.budgetHi), website: (document.getElementById("website") || {}).value || "", sections: sections().map(({ title, rows }) => ({ title, rows })), submittedAt: new Date().toISOString() };
+    try { await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); }
+    catch (e) { nextBtn.disabled = false; nextLabel.textContent = "Submit"; err.hidden = false; return false; }
+    nextBtn.disabled = false; try { localStorage.removeItem(KEY); } catch (e) {}
+    return true;
+  }
+  function go(dir) {
+    if (cur === -1) { if (dir > 0) { if (ENFORCE_REQUIRED && !String(state.firstName || "").trim()) { flagMissing({ f: { id: "firstName", t: "text" }, msg: "Please tell us your first name." }); return; } cur = 0; render(true); } return; }
+    const sc = visible()[cur];
+    if (dir > 0) {
+      const miss = missingRequired(sc);
+      if (miss) { flagMissing(miss); return; }
+      if (sc.id === "review") { submit().then(ok => { if (ok) { cur = "done"; render(true); } }); return; }
+      if (returnToReview) { returnToReview = false; cur = visible().findIndex(s => s.id === "review"); return render(true); }
+      cur = Math.min(cur + 1, visible().length - 1);
+    } else {
+      if (returnToReview) { returnToReview = false; cur = visible().findIndex(s => s.id === "review"); return render(true); }
+      cur -= 1;
+    }
+    render(true);
+  }
+  nextBtn.addEventListener("click", () => go(1));
+  app.addEventListener("input", e => { const q = e.target.closest && e.target.closest(".q.need"); if (q) { q.classList.remove("need"); const m = q.querySelector(".q-need"); if (m) m.remove(); } });
+  backBtn.addEventListener("click", () => go(-1));
+
+  function toggle(el) {
+    const id = el.dataset.id, v = el.dataset.v;
+    if (el.dataset.multi === "1") {
+      const arr = Array.isArray(state[id]) ? state[id].slice() : [];
+      const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); state[id] = arr;
+    } else state[id] = state[id] === v && !el.dataset.auto ? "" : v;
+    save();
+    if (el.dataset.auto && state[id]) { refresh(); setTimeout(() => go(1), 280); return; }
+    refresh();
+  }
+  function addArea() {
+    const inp = document.getElementById("areaAdd"); const v = (inp.value || "").trim(); if (!v) return;
+    const arr = state.areasOther || []; if (!arr.includes(v)) arr.push(v); state.areasOther = arr; save(); refresh();
+    const again = document.getElementById("areaAdd"); if (again) again.focus({ preventScroll: true });
+  }
+  app.addEventListener("click", e => {
+    if (e.target.closest("#areaAddBtn")) return addArea();
+    const rm = e.target.closest("[data-remove]");
+    if (rm) { state.areasOther = (state.areasOther || []).filter(x => x !== rm.dataset.remove); save(); return refresh(); }
+    const b = e.target.closest("[data-id]");
+    if (b && !b.disabled) return toggle(b);
+    const ed = e.target.closest("[data-edit]");
+    if (ed) { cur = visible().findIndex(s => s.id === ed.dataset.edit); returnToReview = true; render(true); }
+  });
+  app.addEventListener("keydown", e => {
+    const pin = e.target.closest && e.target.closest(".pin");
+    if (pin && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return toggle(pin); }
+    if (e.key === "Enter" && e.target.id === "areaAdd") { e.preventDefault(); return addArea(); }
+    if (e.key === "Enter" && e.target.matches("input.field")) { e.preventDefault(); go(1); }
+  });
+  app.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id === "budgetLo" || t.id === "budgetHi") {
+      const lo = document.getElementById("budgetLo"), hi = document.getElementById("budgetHi");
+      let a = +lo.value, b = +hi.value;
+      if (a > b) { if (t.id === "budgetLo") { b = a; hi.value = b; } else { a = b; lo.value = a; } }
+      state.budgetLo = a; state.budgetHi = b; save();
+      const max = STEPS_K.length - 1, out = document.getElementById("rangeOut"), fill = document.getElementById("rangeFill");
+      out.textContent = rangeText(a, b); out.classList.remove("empty"); fill.style.left = a / max * 100 + "%"; fill.style.right = 100 - b / max * 100 + "%";
+      return;
+    }
+    if (!t.id || t.id === "areaAdd") return;
+    let v = t.value;
+    if (t.id === "birthday") { v = v.replace(/[^\d/]/g, ""); if (/^\d{2}$/.test(v) && !(e.inputType || "").startsWith("delete")) v += "/"; t.value = v; }
+    state[t.id] = v;
+    if (t.id === "firstName" && !state.fullNameTouched) state.fullName = v;
+    if (t.id === "fullName") state.fullNameTouched = true;
+    save();
+  });
+
+  render(false);
+})();
+</script>
