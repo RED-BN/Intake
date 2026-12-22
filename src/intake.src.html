@@ -607,7 +607,9 @@ dd { margin: 0; overflow-wrap: anywhere; }
     const v = state[f.id], empty = v == null || String(v).trim() === "" || (Array.isArray(v) && !v.length);
     if (empty) return f.t === "chips" || f.t === "cards" || f.t === "tiles" ? "Choose one to continue." : "Please fill this in.";
     if (f.t === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim())) return "That email doesn't look complete.";
-    if (f.t === "tel" && String(v).replace(/\D/g, "").length < 10) return "Please include the full number with area code.";
+    if (f.t === "tel") { let d = String(v).replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1);
+      if (d.length !== 10 || /^[01]/.test(d) || /^(\d)\1+$/.test(d)) return "Please enter a valid 10-digit mobile number."; }
+    if (f.id === "fullName" && String(v).trim().split(/\s+/).filter(w => /\p{L}/u.test(w)).length < 2) return "Please add your first and last name.";
     return null;
   }
   function missingRequired(sc) {
