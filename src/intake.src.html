@@ -641,11 +641,16 @@ dd { margin: 0; overflow-wrap: anywhere; }
     if (dir > 0) {
       const miss = missingRequired(sc);
       if (miss) { flagMissing(miss); return; }
-      if (sc.id === "review") { submit().then(ok => { if (ok) { cur = "done"; render(true); } }); return; }
+      if (sc.id === "review") {
+        // Final check: nothing required may be blank anywhere, even if it was cleared after an Edit.
+        if (ENFORCE_REQUIRED && !String(state.firstName || "").trim()) { cur = -1; render(true); setTimeout(() => flagMissing({ f: { id: "firstName", t: "text" }, msg: "Please tell us your first name." }), 60); return; }
+        const list = visible();
+        for (let i = 0; i < list.length; i++) { const m = list[i].id !== "review" && missingRequired(list[i]); if (m) { returnToReview = true; cur = i; render(true); setTimeout(() => flagMissing(m), 60); return; } }
+        submit().then(ok => { if (ok) { cur = "done"; render(true); } }); return; }
       if (returnToReview) { returnToReview = false; cur = visible().findIndex(s => s.id === "review"); return render(true); }
       cur = Math.min(cur + 1, visible().length - 1);
     } else {
-      if (returnToReview) { returnToReview = false; cur = visible().findIndex(s => s.id === "review"); return render(true); }
+      if (returnToReview) { const m = missingRequired(sc); if (m) { flagMissing(m); return; } returnToReview = false; cur = visible().findIndex(s => s.id === "review"); return render(true); }
       cur -= 1;
     }
     render(true);
